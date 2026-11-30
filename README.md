@@ -7,7 +7,7 @@ Expert-grade browser automation skill & deterministic toolkit for AI coding agen
 Clicking screenshots in an LLM loop is fragile, slow, and expensive. `browser-expert` turns browser automation into a **5-layer production workflow**:
 
 1. **Auth Vault (`scripts/auth_vault.py`)** — Per-site persistent Chrome profile & storage-state registry (`BROWSER_VAULT_DIR`), avoiding repeated logins while keeping credentials outside Git.
-2. **Dual-Mode Control** — Accessibility-tree refs via `agent-browser` (fast Rust CDP) as primary channel; on-demand `chrome-devtools-mcp` for deep network/console/performance inspection.
+2. **Dual-Mode Control** — Accessibility-tree refs via `agent-browser` (fast Rust CDP) as the primary channel; the same CLI's `eval` / `console` / `errors` / `network` / `trace` / `inspect` cover deep debugging, so no second browser MCP is required.
 3. **Protocol Distillation (`scripts/har_to_client.py`)** — Record a workflow once into HAR 1.2, filter noise, and generate a standalone deterministic Python API client (`client.py` + `endpoints.json`). Run #2..1000 runs at 50x speed with zero LLM tokens.
 4. **Black-Box Forensics** — Stop retrying blind after 2 failures; dump URL, snapshot, console errors, and screenshot.
 5. **Write-Action Preflight Gate (`scripts/preflight_guard.py`)** — Classify planned browser actions into `READ`, `WRITE_CONFIRM`, or `BLOCKED` so high-risk mutations always pause for human approval before clicking Submit.
